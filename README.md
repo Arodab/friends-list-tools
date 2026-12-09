@@ -30,7 +30,7 @@ In **Friends List Tools** settings, choose **Left-click** and **Shift-click** in
 
 ## Join a Friends Chat
 
-Enable **Join Friends Chat** in the plugin settings. Select it from a friend's menu or use a quick-join slot. Configure up to three owner names and shortcuts under **Quick Friends Chat**. A shortcut leaves your current Friends Chat using the game's Leave Chat action, then opens the native join prompt with that slot's name. Click **Join** to confirm. Selecting **Join Friends Chat** from a friend's menu keeps the current chat and asks you to leave it first. The game handles channel availability and rank restrictions.
+Enable **Join Friends Chat** in the plugin settings. Select it from a friend's menu or use a quick-join slot. Configure up to three owner names and shortcuts under **Quick Friends Chat**. A shortcut leaves your current Friends Chat using the game's Leave Chat action, waits for the game to confirm you're out, then opens the native join prompt with that slot's name. Click **Join** to confirm. Selecting **Join Friends Chat** from a friend's menu keeps the current chat and asks you to leave it first. The game handles channel availability and rank restrictions.
 
 ## Run locally
 
