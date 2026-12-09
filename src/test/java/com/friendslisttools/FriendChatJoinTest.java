@@ -11,7 +11,7 @@ import net.runelite.api.events.MenuEntryAdded;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.VarClientID;
 import net.runelite.api.widgets.Widget;
-import net.runelite.api.widgets.WidgetInfo;
+import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.widgets.WidgetType;
 import net.runelite.client.callback.ClientThread;
 import org.junit.Test;
@@ -77,7 +77,7 @@ public class FriendChatJoinTest
 		FriendsChatManager manager = mock(FriendsChatManager.class);
 		Widget chatRoot = mock(Widget.class);
 		when(fixture.client.getFriendsChatManager()).thenReturn(manager);
-		when(fixture.client.getWidget(WidgetInfo.FRIENDS_CHAT_ROOT)).thenReturn(chatRoot);
+		when(fixture.client.getWidget(InterfaceID.ChatchannelCurrent.JOINLEAVE)).thenReturn(chatRoot);
 		when(chatRoot.getActions()).thenReturn(new String[]{"Leave chat"});
 		fixture.prepareDialog();
 
@@ -94,7 +94,7 @@ public class FriendChatJoinTest
 	{
 		Fixture fixture = new Fixture(301);
 		when(fixture.client.getFriendsChatManager()).thenReturn(mock(FriendsChatManager.class));
-		when(fixture.client.getWidget(WidgetInfo.FRIENDS_CHAT_ROOT)).thenReturn(null);
+		when(fixture.client.getWidget(InterfaceID.ChatchannelCurrent.JOINLEAVE)).thenReturn(null);
 
 		fixture.plugin.quickJoin("Bob Example");
 

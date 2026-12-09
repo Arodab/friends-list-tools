@@ -6,11 +6,11 @@ import net.runelite.api.Client;
 import net.runelite.api.Friend;
 import net.runelite.api.GameState;
 import net.runelite.api.MenuAction;
-import net.runelite.api.widgets.Widget;
-import net.runelite.api.widgets.WidgetInfo;
 import net.runelite.api.events.MenuEntryAdded;
+import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.VarClientID;
 import net.runelite.api.gameval.VarbitID;
+import net.runelite.api.widgets.Widget;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.eventbus.Subscribe;
 
@@ -174,8 +174,8 @@ class FriendChatJoin
 
 	private boolean leaveCurrentFriendsChat()
 	{
-		Widget root = client.getWidget(WidgetInfo.FRIENDS_CHAT_ROOT);
-		return root != null && leaveAction(root);
+		Widget leaveButton = client.getWidget(InterfaceID.ChatchannelCurrent.JOINLEAVE);
+		return leaveButton != null && leaveAction(leaveButton);
 	}
 
 	private boolean leaveAction(Widget widget)
@@ -191,20 +191,6 @@ class FriendChatJoin
 					{
 						client.menuAction(widget.getIndex(), widget.getParentId(), MenuAction.CC_OP,
 							i + 1, 0, actions[i], "");
-						return true;
-					}
-				}
-			}
-		}
-
-		for (Widget[] children : new Widget[][]{widget.getChildren(), widget.getDynamicChildren(), widget.getStaticChildren()})
-		{
-			if (children != null)
-			{
-				for (Widget child : children)
-				{
-					if (child != null && leaveAction(child))
-					{
 						return true;
 					}
 				}

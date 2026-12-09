@@ -3,7 +3,6 @@ package com.friendslisttools;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
@@ -26,7 +25,7 @@ class FriendGroups
 	static final String CONFIG_GROUP = "friendsListToolsGroups";
 	static final String CONFIG_KEY = "groups";
 	static final String ENABLED_KEY = "groupingEnabled";
-	private static final Gson GSON = new Gson();
+	private final Gson gson;
 	private final ConfigManager config;
 	private String profile;
 	private String cachedData;
@@ -34,9 +33,10 @@ class FriendGroups
 	private Map<String, GroupMatch> memberGroups = Collections.emptyMap();
 
 	@Inject
-	FriendGroups(ConfigManager config)
+	FriendGroups(ConfigManager config, Gson gson)
 	{
 		this.config = config;
+		this.gson = gson;
 	}
 
 	void load()
@@ -250,7 +250,7 @@ class FriendGroups
 		}
 		else
 		{
-			String data = GSON.toJson(updated);
+			String data = gson.toJson(updated);
 			config.setRSProfileConfiguration(CONFIG_GROUP, CONFIG_KEY, data);
 			cachedData = data;
 		}
@@ -281,7 +281,7 @@ class FriendGroups
 		return name == null ? "" : Text.toJagexName(name).trim().toLowerCase(Locale.ROOT);
 	}
 
-	private static Map<String, Set<String>> decode(String data)
+	private Map<String, Set<String>> decode(String data)
 	{
 		Map<String, Set<String>> result = new LinkedHashMap<>();
 		if (data == null || data.isEmpty())
@@ -290,7 +290,7 @@ class FriendGroups
 		}
 		try
 		{
-			JsonElement root = new JsonParser().parse(data);
+			JsonElement root = gson.fromJson(data, JsonElement.class);
 			if (!root.isJsonObject())
 			{
 				return Collections.emptyMap();

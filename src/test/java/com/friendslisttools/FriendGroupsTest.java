@@ -2,6 +2,7 @@ package com.friendslisttools;
 
 import java.util.HashMap;
 import java.util.Map;
+import com.google.gson.Gson;
 import net.runelite.api.Friend;
 import net.runelite.client.config.ConfigManager;
 import org.junit.Test;
@@ -19,7 +20,7 @@ public class FriendGroupsTest
 		f.groups.setGroupingEnabled(false);
 		assertFalse(f.groups.groupingEnabled());
 		f.profile = "two";
-		assertFalse(new FriendGroups(f.config).groupingEnabled());
+		assertFalse(new FriendGroups(f.config, new Gson()).groupingEnabled());
 		f.groups.setGroupingEnabled(true);
 		assertTrue(f.groups.groupingEnabled());
 	}
@@ -74,7 +75,7 @@ public class FriendGroupsTest
 		assertFalse(f.groups.create("<invalid>"));
 		assertTrue(f.groups.create(" Raid team "));
 		assertFalse(f.groups.create("raid TEAM"));
-		FriendGroups reloaded = new FriendGroups(f.config);
+		FriendGroups reloaded = new FriendGroups(f.config, new Gson());
 		reloaded.load();
 		assertEquals("Raid team", reloaded.find("raid team"));
 		assertTrue(reloaded.setMember("Raid team", friend("Alice", null), true));
@@ -86,7 +87,7 @@ public class FriendGroupsTest
 	{
 		Fixture f = new Fixture();
 		f.groups.load();
-		FriendGroups other = new FriendGroups(f.config);
+		FriendGroups other = new FriendGroups(f.config, new Gson());
 		other.load();
 		assertTrue(other.create("First"));
 		assertFalse(f.groups.create("first"));
@@ -107,7 +108,7 @@ public class FriendGroupsTest
 		assertFalse(f.groups.setMember("Raid team", alice, true));
 		Friend renamed = friend("New Name", "alice_example");
 		assertTrue(f.groups.contains("RAID TEAM", renamed));
-		FriendGroups reloaded = new FriendGroups(f.config);
+		FriendGroups reloaded = new FriendGroups(f.config, new Gson());
 		reloaded.load();
 		assertEquals("Raid team", reloaded.find("raid team"));
 		assertTrue(reloaded.setMember("raid team", renamed, false));
@@ -142,7 +143,7 @@ public class FriendGroupsTest
 	{
 		Fixture f = new Fixture();
 		f.groups.load();
-		FriendGroups other = new FriendGroups(f.config);
+		FriendGroups other = new FriendGroups(f.config, new Gson());
 		other.load();
 		assertTrue(other.setMember("First", friend("Alice", null), true));
 		assertTrue(f.groups.setMember("Second", friend("Bob", null), true));
@@ -186,7 +187,7 @@ public class FriendGroupsTest
 		Boolean groupingEnabled;
 		final Map<String, String> data = new HashMap<>();
 		final ConfigManager config = mock(ConfigManager.class);
-		final FriendGroups groups = new FriendGroups(config);
+		final FriendGroups groups = new FriendGroups(config, new Gson());
 
 		Fixture()
 		{

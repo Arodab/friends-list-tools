@@ -1,5 +1,6 @@
 package com.friendslisttools;
 
+import com.google.gson.Gson;
 import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Queue;
@@ -256,7 +257,7 @@ public class FriendGroupMenuTest
 		private final Client client = mock(Client.class);
 		private final ClientThread clientThread = mock(ClientThread.class);
 		private final ConfigManager config = mock(ConfigManager.class);
-		private final FriendGroups groups = new FriendGroups(config);
+		private final FriendGroups groups = new FriendGroups(config, new Gson());
 		private final FriendSearch search = mock(FriendSearch.class);
 		private final ChatboxPanelManager panels = mock(ChatboxPanelManager.class);
 		private final ChatboxTextMenuInput picker = mock(ChatboxTextMenuInput.class, RETURNS_SELF);
