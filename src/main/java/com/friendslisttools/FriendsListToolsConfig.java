@@ -119,4 +119,49 @@ public interface FriendsListToolsConfig extends Config
 	{
 		return Keybind.NOT_SET;
 	}
+
+	@ConfigSection(name = "Quick Hop to Friend", description = "Configure three shortcuts to hop to friends' current worlds.", position = 7)
+	String quickHopSection = "quickHop";
+
+	@ConfigItem(position = 0, keyName = "quickHop1Friend", name = "Quick hop 1 friend",
+		description = "Friend to hop to when the first quick-hop shortcut is pressed.", section = quickHopSection)
+	default String quickHop1Friend()
+	{
+		return "";
+	}
+
+	@ConfigItem(position = 1, keyName = "quickHop1Keybind", name = "Quick hop 1 shortcut",
+		description = "Hops to this friend's current world. Leave unset to disable the shortcut.", section = quickHopSection)
+	default Keybind quickHop1Keybind()
+	{
+		return Keybind.NOT_SET;
+	}
+
+	@ConfigItem(position = 2, keyName = "quickHop2Friend", name = "Quick hop 2 friend",
+		description = "Friend to hop to when the second quick-hop shortcut is pressed.", section = quickHopSection)
+	default String quickHop2Friend()
+	{
+		return "";
+	}
+
+	@ConfigItem(position = 3, keyName = "quickHop2Keybind", name = "Quick hop 2 shortcut",
+		description = "Hops to this friend's current world. Leave unset to disable the shortcut.", section = quickHopSection)
+	default Keybind quickHop2Keybind()
+	{
+		return Keybind.NOT_SET;
+	}
+
+	@ConfigItem(position = 4, keyName = "quickHop3Friend", name = "Quick hop 3 friend",
+		description = "Friend to hop to when the third quick-hop shortcut is pressed.", section = quickHopSection)
+	default String quickHop3Friend()
+	{
+		return "";
+	}
+
+	@ConfigItem(position = 5, keyName = "quickHop3Keybind", name = "Quick hop 3 shortcut",
+		description = "Hops to this friend's current world. Leave unset to disable the shortcut.", section = quickHopSection)
+	default Keybind quickHop3Keybind()
+	{
+		return Keybind.NOT_SET;
+	}
 }

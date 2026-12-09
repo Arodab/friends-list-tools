@@ -35,6 +35,7 @@ public class FriendsListToolsPlugin extends Plugin
     @Inject private FriendsListToolsConfig config;
     @Inject private FriendGroupMenu groupMenu;
     @Inject private KeyManager keyManager;
+    @Inject private FriendWorldHop friendWorldHop;
 
     private volatile FriendsListToolsConfig.ClickAction leftClickAction = FriendsListToolsConfig.ClickAction.DEFAULT;
     private volatile FriendsListToolsConfig.ClickAction shiftClickAction = FriendsListToolsConfig.ClickAction.DEFAULT;
@@ -52,11 +53,32 @@ public class FriendsListToolsPlugin extends Plugin
         @Override public void hotkeyPressed() { quickJoin(config.quickFriendsChat3Name()); }
     };
 
+    private final HotkeyListener quickHop1 = new HotkeyListener(() -> config.quickHop1Keybind())
+    {
+        @Override public void hotkeyPressed() { quickHop(config.quickHop1Friend()); }
+    };
+    private final HotkeyListener quickHop2 = new HotkeyListener(() -> config.quickHop2Keybind())
+    {
+        @Override public void hotkeyPressed() { quickHop(config.quickHop2Friend()); }
+    };
+    private final HotkeyListener quickHop3 = new HotkeyListener(() -> config.quickHop3Keybind())
+    {
+        @Override public void hotkeyPressed() { quickHop(config.quickHop3Friend()); }
+    };
+
     private void quickJoin(String owner)
     {
         if (config.enableFriendsChat() && owner != null && !owner.trim().isEmpty())
         {
             join.quickJoin(owner.trim());
+        }
+    }
+
+    private void quickHop(String friendName)
+    {
+        if (friendName != null && !friendName.trim().isEmpty())
+        {
+            clientThread.invokeLater(() -> friendWorldHop.hopToFriend(friendName.trim()));
         }
     }
 
@@ -156,12 +178,16 @@ public class FriendsListToolsPlugin extends Plugin
         refreshClickActions();
         eventBus.register(search);
         eventBus.register(groupMenu);
+        eventBus.register(friendWorldHop);
         eventBus.register(join);
         eventBus.register(house);
         eventBus.register(lastSeen);
         keyManager.registerKeyListener(quickJoin1);
         keyManager.registerKeyListener(quickJoin2);
         keyManager.registerKeyListener(quickJoin3);
+        keyManager.registerKeyListener(quickHop1);
+        keyManager.registerKeyListener(quickHop2);
+        keyManager.registerKeyListener(quickHop3);
         overlayManager.add(lastSeen);
         clientThread.invokeLater(() ->
         {
@@ -181,9 +207,13 @@ public class FriendsListToolsPlugin extends Plugin
         keyManager.unregisterKeyListener(quickJoin1);
         keyManager.unregisterKeyListener(quickJoin2);
         keyManager.unregisterKeyListener(quickJoin3);
+        keyManager.unregisterKeyListener(quickHop1);
+        keyManager.unregisterKeyListener(quickHop2);
+        keyManager.unregisterKeyListener(quickHop3);
         overlayManager.remove(lastSeen);
         eventBus.unregister(search);
         eventBus.unregister(groupMenu);
+        eventBus.unregister(friendWorldHop);
         clientThread.invokeLater(() ->
         {
             join.stop();
