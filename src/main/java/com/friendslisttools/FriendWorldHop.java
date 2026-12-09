@@ -8,24 +8,28 @@ import net.runelite.api.Friend;
 import net.runelite.api.FriendContainer;
 import net.runelite.api.GameState;
 import net.runelite.api.World;
-import net.runelite.api.WorldType;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.game.WorldService;
+import net.runelite.client.util.WorldUtil;
+import net.runelite.http.api.worlds.WorldResult;
 
 class FriendWorldHop
 {
 	private static final int MAX_SWITCHER_ATTEMPTS = 3;
 
 	private final Client client;
+	private final WorldService worldService;
 	private World pendingWorld;
 	private int switcherAttempts;
 
 	@Inject
-	FriendWorldHop(Client client)
+	FriendWorldHop(Client client, WorldService worldService)
 	{
 		this.client = client;
+		this.worldService = worldService;
 	}
 
 	void hopToFriend(String friendName)
@@ -55,24 +59,38 @@ class FriendWorldHop
 			return;
 		}
 
-		World currentWorld = findWorld(client.getWorld());
-		World targetWorld = findWorld(worldId);
+		WorldResult worldResult = worldService.getWorlds();
+		if (worldResult == null)
+		{
+			message("RuneLite's world list isn't ready yet. Try again in a moment.");
+			return;
+		}
+		net.runelite.http.api.worlds.World currentWorld = worldResult.findWorld(client.getWorld());
+		net.runelite.http.api.worlds.World targetWorld = worldResult.findWorld(worldId);
 		if (currentWorld == null || targetWorld == null)
 		{
 			message("Couldn't find a world entry for " + friend.getName() + ". Try again in a moment.");
 			return;
 		}
 
-		EnumSet<WorldType> currentTypes = currentWorld.getTypes();
-		EnumSet<WorldType> targetTypes = targetWorld.getTypes();
+		EnumSet<net.runelite.http.api.worlds.WorldType> currentTypes = currentWorld.getTypes();
+		EnumSet<net.runelite.http.api.worlds.WorldType> targetTypes = targetWorld.getTypes();
 		if (currentTypes == null || targetTypes == null
-			|| (!currentTypes.contains(WorldType.PVP) && targetTypes.contains(WorldType.PVP)))
+			|| (!currentTypes.contains(net.runelite.http.api.worlds.WorldType.PVP)
+			&& targetTypes.contains(net.runelite.http.api.worlds.WorldType.PVP)))
 		{
 			message("World Hopper won't hop from a regular world to a PvP world.");
 			return;
 		}
 
-		pendingWorld = targetWorld;
+		World apiWorld = client.createWorld();
+		apiWorld.setActivity(targetWorld.getActivity());
+		apiWorld.setAddress(targetWorld.getAddress());
+		apiWorld.setId(targetWorld.getId());
+		apiWorld.setPlayerCount(targetWorld.getPlayers());
+		apiWorld.setLocation(targetWorld.getRegion().getId());
+		apiWorld.setTypes(WorldUtil.toWorldTypes(targetWorld.getTypes()));
+		pendingWorld = apiWorld;
 		switcherAttempts = 0;
 	}
 
@@ -119,22 +137,6 @@ class FriendWorldHop
 	{
 		pendingWorld = null;
 		switcherAttempts = 0;
-	}
-
-	private World findWorld(int worldId)
-	{
-		World[] worlds = client.getWorldList();
-		if (worlds != null)
-		{
-			for (World world : worlds)
-			{
-				if (world != null && world.getId() == worldId)
-				{
-					return world;
-				}
-			}
-		}
-		return null;
 	}
 
 	private void message(String text)
