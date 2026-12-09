@@ -86,7 +86,7 @@ public interface FriendsListToolsConfig extends Config
 	}
 
 	@ConfigItem(position = 1, keyName = "quickFriendsChat1Keybind", name = "Quick join 1 shortcut",
-		description = "Opens the join prompt for slot 1 and leaves your current Friends Chat first.", section = QUICK_FRIENDS_CHAT_SECTION)
+		description = "Opens the join prompt for slot 1. Leave your current Friends Chat manually first.", section = QUICK_FRIENDS_CHAT_SECTION)
 	default Keybind quickFriendsChat1Keybind()
 	{
 		return Keybind.NOT_SET;
@@ -100,7 +100,7 @@ public interface FriendsListToolsConfig extends Config
 	}
 
 	@ConfigItem(position = 3, keyName = "quickFriendsChat2Keybind", name = "Quick join 2 shortcut",
-		description = "Opens the join prompt for slot 2 and leaves your current Friends Chat first.", section = QUICK_FRIENDS_CHAT_SECTION)
+		description = "Opens the join prompt for slot 2. Leave your current Friends Chat manually first.", section = QUICK_FRIENDS_CHAT_SECTION)
 	default Keybind quickFriendsChat2Keybind()
 	{
 		return Keybind.NOT_SET;
@@ -114,52 +114,52 @@ public interface FriendsListToolsConfig extends Config
 	}
 
 	@ConfigItem(position = 5, keyName = "quickFriendsChat3Keybind", name = "Quick join 3 shortcut",
-		description = "Opens the join prompt for slot 3 and leaves your current Friends Chat first.", section = QUICK_FRIENDS_CHAT_SECTION)
+		description = "Opens the join prompt for slot 3. Leave your current Friends Chat manually first.", section = QUICK_FRIENDS_CHAT_SECTION)
 	default Keybind quickFriendsChat3Keybind()
 	{
 		return Keybind.NOT_SET;
 	}
 
-	@ConfigSection(name = "Quick Hop to Friend", description = "Configure three shortcuts to hop to friends' current worlds.", position = 7)
+	@ConfigSection(name = "Quick Hop to Friend", description = "Shortcuts open the World Hopper and show the friend's current world number.", position = 7)
 	String quickHopSection = "quickHop";
 
 	@ConfigItem(position = 0, keyName = "quickHop1Friend", name = "Quick hop 1 friend",
-		description = "Friend to hop to when the first quick-hop shortcut is pressed.", section = quickHopSection)
+		description = "Friend whose world number to show when the first shortcut is pressed.", section = quickHopSection)
 	default String quickHop1Friend()
 	{
 		return "";
 	}
 
 	@ConfigItem(position = 1, keyName = "quickHop1Keybind", name = "Quick hop 1 shortcut",
-		description = "Hops to this friend's current world. Leave unset to disable the shortcut.", section = quickHopSection)
+		description = "Opens the World Hopper and shows this friend's world. Select it manually. Leave unset to disable.", section = quickHopSection)
 	default Keybind quickHop1Keybind()
 	{
 		return Keybind.NOT_SET;
 	}
 
 	@ConfigItem(position = 2, keyName = "quickHop2Friend", name = "Quick hop 2 friend",
-		description = "Friend to hop to when the second quick-hop shortcut is pressed.", section = quickHopSection)
+		description = "Friend whose world number to show when the second shortcut is pressed.", section = quickHopSection)
 	default String quickHop2Friend()
 	{
 		return "";
 	}
 
 	@ConfigItem(position = 3, keyName = "quickHop2Keybind", name = "Quick hop 2 shortcut",
-		description = "Hops to this friend's current world. Leave unset to disable the shortcut.", section = quickHopSection)
+		description = "Opens the World Hopper and shows this friend's world. Select it manually. Leave unset to disable.", section = quickHopSection)
 	default Keybind quickHop2Keybind()
 	{
 		return Keybind.NOT_SET;
 	}
 
 	@ConfigItem(position = 4, keyName = "quickHop3Friend", name = "Quick hop 3 friend",
-		description = "Friend to hop to when the third quick-hop shortcut is pressed.", section = quickHopSection)
+		description = "Friend whose world number to show when the third shortcut is pressed.", section = quickHopSection)
 	default String quickHop3Friend()
 	{
 		return "";
 	}
 
 	@ConfigItem(position = 5, keyName = "quickHop3Keybind", name = "Quick hop 3 shortcut",
-		description = "Hops to this friend's current world. Leave unset to disable the shortcut.", section = quickHopSection)
+		description = "Opens the World Hopper and shows this friend's world. Select it manually. Leave unset to disable.", section = quickHopSection)
 	default Keybind quickHop3Keybind()
 	{
 		return Keybind.NOT_SET;

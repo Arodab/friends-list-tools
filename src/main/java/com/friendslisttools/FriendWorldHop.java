@@ -7,23 +7,14 @@ import net.runelite.api.Client;
 import net.runelite.api.Friend;
 import net.runelite.api.FriendContainer;
 import net.runelite.api.GameState;
-import net.runelite.api.World;
-import net.runelite.api.events.GameStateChanged;
-import net.runelite.api.events.GameTick;
-import net.runelite.api.gameval.InterfaceID;
-import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.game.WorldService;
-import net.runelite.client.util.WorldUtil;
 import net.runelite.http.api.worlds.WorldResult;
 
+/** Opens the native World Hopper and tells the user which friend's world to select. */
 class FriendWorldHop
 {
-	private static final int MAX_SWITCHER_ATTEMPTS = 3;
-
 	private final Client client;
 	private final WorldService worldService;
-	private World pendingWorld;
-	private int switcherAttempts;
 
 	@Inject
 	FriendWorldHop(Client client, WorldService worldService)
@@ -83,60 +74,8 @@ class FriendWorldHop
 			return;
 		}
 
-		World apiWorld = client.createWorld();
-		apiWorld.setActivity(targetWorld.getActivity());
-		apiWorld.setAddress(targetWorld.getAddress());
-		apiWorld.setId(targetWorld.getId());
-		apiWorld.setPlayerCount(targetWorld.getPlayers());
-		apiWorld.setLocation(targetWorld.getRegion().getId());
-		apiWorld.setTypes(WorldUtil.toWorldTypes(targetWorld.getTypes()));
-		pendingWorld = apiWorld;
-		switcherAttempts = 0;
-	}
-
-	@Subscribe
-	public void onGameTick(GameTick event)
-	{
-		World target = pendingWorld;
-		if (target == null)
-		{
-			return;
-		}
-
-		if (client.getGameState() != GameState.LOGGED_IN)
-		{
-			clearPending();
-			return;
-		}
-
-		if (client.getWidget(InterfaceID.Worldswitcher.BUTTONS) == null)
-		{
-			client.openWorldHopper();
-			if (++switcherAttempts >= MAX_SWITCHER_ATTEMPTS)
-			{
-				clearPending();
-				message("Couldn't open the World Switcher to hop to " + target.getId() + ".");
-			}
-			return;
-		}
-
-		clearPending();
-		client.hopToWorld(target);
-	}
-
-	@Subscribe
-	public void onGameStateChanged(GameStateChanged event)
-	{
-		if (event.getGameState() != GameState.LOGGED_IN)
-		{
-			clearPending();
-		}
-	}
-
-	private void clearPending()
-	{
-		pendingWorld = null;
-		switcherAttempts = 0;
+		client.openWorldHopper();
+		message(friend.getName() + " is on World " + worldId + ". Select it in the World Hopper to continue.");
 	}
 
 	private void message(String text)

@@ -8,7 +8,6 @@ import net.runelite.api.GameState;
 import net.runelite.api.MenuAction;
 import net.runelite.api.MenuEntry;
 import net.runelite.api.events.MenuEntryAdded;
-import net.runelite.api.events.GameTick;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.VarClientID;
 import net.runelite.api.widgets.Widget;
@@ -71,40 +70,16 @@ public class FriendChatJoinTest
 	}
 
 	@Test
-	public void quickJoinLeavesCurrentChatAndOpensSelectedJoinDialog()
+	public void quickJoinRequiresManualLeaveBeforeOpeningSelectedJoinDialog()
 	{
 		Fixture fixture = new Fixture(301);
 		FriendsChatManager manager = mock(FriendsChatManager.class);
-		Widget chatRoot = mock(Widget.class);
-		when(fixture.client.getFriendsChatManager()).thenReturn(manager, manager, null);
-		when(fixture.client.getVarcIntValue(VarClientID.MESLAYERMODE)).thenReturn(0, 0, 10);
-		when(fixture.client.getWidget(InterfaceID.ChatchannelCurrent.JOINLEAVE)).thenReturn(chatRoot);
-		when(chatRoot.getActions()).thenReturn(new String[]{"Leave chat"});
-		fixture.prepareDialog();
-
-		fixture.plugin.quickJoin("Bob Example");
-
-		verify(fixture.client).menuAction(chatRoot.getIndex(), chatRoot.getParentId(), MenuAction.CC_OP,
-			1, 0, "Leave chat", "");
-		verify(fixture.client, never()).runScript(111);
-		fixture.plugin.onGameTick(new GameTick());
-		verify(fixture.client, never()).runScript(111);
-		fixture.plugin.onGameTick(new GameTick());
-		verify(fixture.client).runScript(111);
-		verify(fixture.dialogButton).setOnClickListener(682, 10, "Bob Example");
-	}
-
-	@Test
-	public void quickJoinWithCurrentChatDoesNotGuessAtLeaveAction()
-	{
-		Fixture fixture = new Fixture(301);
-		when(fixture.client.getFriendsChatManager()).thenReturn(mock(FriendsChatManager.class));
-		when(fixture.client.getWidget(InterfaceID.ChatchannelCurrent.JOINLEAVE)).thenReturn(null);
+		when(fixture.client.getFriendsChatManager()).thenReturn(manager);
 
 		fixture.plugin.quickJoin("Bob Example");
 
 		verify(fixture.client, never()).runScript(111);
-		verify(fixture.client).addChatMessage(any(), any(), contains("Couldn't find the game's Leave Chat action"), isNull());
+		verify(fixture.client).addChatMessage(any(), any(), contains("Leave your current Friends Chat manually"), isNull());
 	}
 
 	@Test

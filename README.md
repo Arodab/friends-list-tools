@@ -30,11 +30,11 @@ In **Friends List Tools** settings, choose **Left-click** and **Shift-click** in
 
 ## Join a Friends Chat
 
-Enable **Join Friends Chat** in the plugin settings. Select it from a friend's menu or use a quick-join slot. Configure up to three owner names and shortcuts under **Quick Friends Chat**. A shortcut leaves your current Friends Chat using the game's Leave Chat action, waits for the game to confirm you're out, then opens the native join prompt with that slot's name. Click **Join** to confirm. Selecting **Join Friends Chat** from a friend's menu keeps the current chat and asks you to leave it first. The game handles channel availability and rank restrictions.
+Enable **Join Friends Chat** in the plugin settings. Select it from a friend's menu or use a quick-join slot. Configure up to three owner names and shortcuts under **Quick Friends Chat**. A shortcut opens the native join prompt with that slot's name. Click **Join** to confirm. If you are already in a Friends Chat, leave it manually and try again. Selecting **Join Friends Chat** from a friend's menu also asks you to leave first. The game handles channel availability and rank restrictions.
 
 ## Quick-hop to friends
 
-Under **Quick Hop to Friend**, set up to three friend names and shortcuts. Each shortcut looks up the friend's current world when pressed, then uses the game's World Switcher. The friend must be online and their world must be visible. World Hopper's rule against hopping from a regular world directly to a PvP world is preserved.
+Under **Quick Hop to Friend**, set up to three friend names and shortcuts. Each shortcut looks up the friend's current world, opens the game's World Hopper, and prints the world number. Select that world manually to finish. The friend must be online and their world must be visible. World Hopper's rule against hopping from a regular world directly to a PvP world is preserved.
 
 ## Run locally
 
